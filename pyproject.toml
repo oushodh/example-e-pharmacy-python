@@ -1,0 +1,24 @@
+[project]
+name = "example-e-pharmacy-python"
+version = "0.1.0"
+description = "Example: an e-pharmacy catalogue that shows live Oushodh details"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["oushodh==0.2.0"]
+
+[project.scripts]
+shop = "oushodh_shop.cli:main"
+
+[dependency-groups]
+dev = ["pytest==8.3.4"]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oushodh_shop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
