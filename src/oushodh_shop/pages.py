@@ -59,7 +59,7 @@ def detail_rows(m):
     size = " ".join(str(x) for x in (m.get("size"), m.get("unit")) if x)
     pairs = [
         ("Generic", m.get("generic_name")), ("Strength", m.get("strength")), ("Form", m.get("dosage_form")),
-        ("Maker", m.get("manufacturer")), ("Size", size or None),
+        ("Maker", (m.get("manufacturer") or {}).get("name")), ("Size", size or None),
     ]
     return "".join(f"<tr><th>{k}</th><td>{esc(v)}</td></tr>" for k, v in pairs if v)
 
