@@ -17,7 +17,8 @@ not medical advice.
 - Read details live. `GET /products/:sku` calls Get a medicine each time the page opens.
 - A null field is left out of the page. It is never shown as 0.
 - Errors. If the API fails or times out, the page shows your own fields and says the details are not available,
-  and the error is logged. The SDK waits and retries on `429` by itself (`max_retries`, default 2).
+  and the error is logged. The SDK waits and retries on `429 rate_limited` by itself (`max_retries`, default 2).
+  A used-up daily or monthly limit is not retried.
 - All output is escaped.
 
 ## Setup

@@ -5,7 +5,7 @@ description = "Example: an e-pharmacy catalogue that shows live Oushodh details"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
-dependencies = ["oushodh==0.2.0"]
+dependencies = ["oushodh==0.5.0"]
 
 [project.scripts]
 shop = "oushodh_shop.cli:main"
